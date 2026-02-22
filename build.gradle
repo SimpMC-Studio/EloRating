@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.0.0-beta4'
+}
+
+group = 'me.typical'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url 'https://repo.extendedclip.com/content/repositories/placeholderapi/' }
+    maven { url 'https://repo.tcoded.com/releases' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT'
+    compileOnly 'me.clip:placeholderapi:2.11.6'
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    annotationProcessor 'org.projectlombok:lombok:1.18.32'
+
+    implementation 'de.exlll:configlib-paper:4.5.0'
+    implementation 'dev.jorel:commandapi-paper-shade:11.1.0'
+    implementation 'com.tcoded:FoliaLib:0.4.3'
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+    implementation 'org.xerial:sqlite-jdbc:3.45.3.0'
+}
+
+shadowJar {
+    archiveClassifier.set('')
+
+    manifest {
+        attributes(
+            'paperweight-mappings-namespace': 'mojang'
+        )
+    }
+
+    relocate 'de.exlll', 'me.typical.lib.exlll'
+    relocate 'dev.jorel', 'me.typical.lib.jorel'
+    relocate 'com.zaxxer.hikari', 'me.typical.lib.hikari'
+    relocate 'com.tcoded.folialib', 'me.typical.lib.folialib'
+
+    mergeServiceFiles()
+}
+
+build.dependsOn shadowJar

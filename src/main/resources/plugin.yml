@@ -1,0 +1,9 @@
+name: EloRating
+version: 1.0.0
+main: me.typical.elorating.EloPlugin
+api-version: '1.21'
+description: PvP Elo Rating system for Minecraft
+authors:
+  - typical
+softdepend:
+  - PlaceholderAPI
